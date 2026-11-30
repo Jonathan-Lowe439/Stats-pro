@@ -25,7 +25,7 @@
 
 
 
-%figure
+%figure%
 
 rng(42); clf;
 dt = 0.005; T_traj = 30; T_stat = 50;
@@ -84,3 +84,26 @@ xlabel('x'); ylabel('Probability Density');
 legend('Location', 'northeast'); grid on; box on;
 
 exportgraphics(gcf, fullfile(matlabdrive, 'q6_multiplicative_noise.jpg'), 'Resolution', 300);
+
+
+%notes on q6%
+	· I used 3 different c values to show the effects of weak, intermittent and strong noise, with them being a consistent gap between the three, 0.4<1, 1.1< (2)^(1/2), 1.8>(2)^(1/2)
+	
+	· C=0.6 is used in the analytical Fokker-Planck curve as it is between  0 and 1 (satisfies the normalisability condition)
+	· It shows how the equation gives xmode=0.8 as (1-0.6^2)^(1/2)=0.8
+	· If c were smaller or larger, it would be either too close to 1 or 0
+	· The blue rectangles represent the estimated probability density generated from the proportion of the simulations whose final value landed in that region of the M=10^4
+	· The curve verifies the theoretical solution and that the Monte Carlo histogram recovers an analytical distribution
+	· The curve is right-skewed, as the larger noise amplitude occasionally has big upward excursions
+	· Normally, the deterministic drift peaks at 1, but since the noise amplitude grows proportionally with x, trajectories above 1 have much larger kicks
+
+	· The left hand curves start at x(0)=0.5 
+	· Weak noise immediately spikes, intermittent increases but by a smaller amount; at strong noise it is negative and quickly drops to 0 for the rest of the graph
+	· This is explained further in the qualitative differences section.
+
+	· "Elimination of jumping between wells" is to do with how, with additive noise, there are stable states at +/- 1. Using multiplicative noise means that as the trajectory approaches 0, the noise shrinks proportionally.
+	· Since deterministic drift and random noise drop to 0, dX stops there
+	· This means X=0 is an absorbing boundary rather than a boundary that can be crossed.
+	
+	· When using multiplicative noise, increasing c above (2)^(1/2) means that the paths collapse to 0 rather than going between +/- 1 stable states.
+	
