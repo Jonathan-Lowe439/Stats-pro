@@ -9,3 +9,6 @@ The only extra term compared with Euler--Maruyama is $\frac{1}{2}g(X_n)g'(X_n)\l
     
     \item \textbf{Multiplicative noise ($f(X) = X - X^3$, $g(X) = cX$, Q6):} This case has an advantage, Since $g'(X) = c \neq 0$, the nonzero correction $\frac{1}{2}c^2 X_n\left((\Delta W_n)^2 - \Delta t\right)$ raises the strong order of convergence from $\gamma = \tfrac{1}{2}$ to $\gamma = 1$ (matching the weak order $\beta = 1$), giving a more accurate sample trajectory.
 \end{itemize}
+
+
+%Archie Hall was responsible for the model coding, numerical calculations, figure production, and analysis of Questions 6 and 7 in the initial draft.
