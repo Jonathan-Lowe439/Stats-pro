@@ -23,5 +23,5 @@ close all;
 plot(0:Dt:T,[X0(:),Xem], 'LineWidth',1), hold off
 xlabel('Time (t)','FontSize',12)
 ylabel('X(t)','FontSize',16,'Rotation',0,'HorizontalAlignment','right')
-set(gca, 'FontSize', 15)
+set(gca, 'FontSize', 18)
 grid on;

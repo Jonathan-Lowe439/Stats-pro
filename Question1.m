@@ -6,9 +6,8 @@ rng(67)  % pseudorandom seed
 % dX = f(X)dt + g(X)dW over range t = 0:1
 % for simplicity I am using dX = a*X dt + b*x dW
 
-a=2;
+a=2.5;
 b=1;
-
 
 T = 1;    % range
 N = 2^14;  % number of nodes
@@ -51,6 +50,7 @@ hold on
 plot([0,t_list], [Initial_condition,Xtrue], 'LineWidth', 2);
 plot(t_aprox_list, [Initial_condition,xaprox], 'LineWidth', 1.5);
 grid on;
+legend('Fine plot of function','Euler Maruyama approxamation','Location','best')
 xlabel('t');
 ylabel('X(t)');
 title('Euler-Maruyama Sample Path on [0, 1]');

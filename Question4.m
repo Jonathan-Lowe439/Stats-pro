@@ -31,7 +31,10 @@ plot(t,ones(N),'--','Color', [0 0 0], 'LineWidth', 2); hold on;
 plot(t,-1.*ones(N), '--','Color', [0 0 0], 'LineWidth', 2); hold on;
 xlabel('Time (t)');
 ylabel('X(t)');
-set(gca, 'FontSize', 15)
 grid on;
+yticks(-5:1:5)
+
+set(gca , "FontSize",18)
+
 
 

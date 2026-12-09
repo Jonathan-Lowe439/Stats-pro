@@ -31,21 +31,26 @@ for i = 1:num_paths
     end
 end
 
-figure('Position',[100,100,1100,450]);
-subplot(1,2,1);
+figure
+
 plot(t,X(1,:),'LineWidth',1.2,'DisplayName','Sample Paths');
+set(gca , "FontSize",18)
 hold on;
 plot(t,X(2:end,:),'LineWidth',1.2,'HandleVisibility','off');
+
 steady_std = sqrt(c^2/(2*theta));
 plot(t,2*steady_std*ones(size(t)),'r--','LineWidth',1.5,'DisplayName','+/- 2 Std Dev (Steady State)');
+
 plot(t,-2*steady_std*ones(size(t)),'r--','LineWidth',1.5,'HandleVisibility','off');
+
 grid on;
 xlabel('Time $(t)$','Interpreter','latex','FontSize',18);
 ylabel('$X(t)$','Interpreter','latex','FontSize',18);
 legend('Location','best','Fontsize',14);
 
-subplot(1,2,2);
+figure
 plot(t,X_f0,'LineWidth',1.2);
+set(gca , "FontSize",18)
 grid on;
 xlabel('Time $(t)$','Interpreter','latex','FontSize',18);
 ylabel('$X(t)$','Interpreter','latex','FontSize',18);

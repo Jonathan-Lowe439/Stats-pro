@@ -33,9 +33,9 @@ N_traj = round(T_traj / dt);
 N_stat = round(T_stat / dt);
 t_grid = linspace(0, T_traj, N_traj + 1);
 
-figure('Position', [100, 100, 1000, 400]);
+figure;
 
-subplot(1, 2, 1); hold on;
+hold on;
 c_vals = [0.4, 1.1, 1.8];
 colors = {'#0072BD', '#D95319', '#7E2F8E'};
 regimes = {'weak', 'intermittent', 'stabilised'};
@@ -51,6 +51,7 @@ for k = 1:length(c_vals)
     end
     plot(t_grid, X, 'Color', colors{k}, 'LineWidth', 1.2, ...
         'DisplayName', sprintf('c = %.1f (%s)', c, regimes{k}));
+    set(gca , "FontSize",18)
 end
 yline(1, '--', 'Color', '#EDB120', 'LineWidth', 1.3, 'HandleVisibility', 'off');
 text(30.4, 1, 'X^* = 1', 'Color', '#EDB120', 'FontWeight', 'bold', 'FontSize', 10, ...
@@ -58,7 +59,9 @@ text(30.4, 1, 'X^* = 1', 'Color', '#EDB120', 'FontWeight', 'bold', 'FontSize', 1
 xlabel('Time'); ylabel('X(t)');
 legend('Location', 'northeast'); grid on; box on;
 
-subplot(1, 2, 2); hold on;
+
+figure
+hold on
 c_stat = 0.6; M = 10000;
 X_ens = 0.5 * ones(M, 1);
 
@@ -76,14 +79,13 @@ x_pdf = linspace(0.01, 2.2, 400);
 unnorm_pdf = x_pdf.^(2/c_stat^2 - 2) .* exp(-x_pdf.^2 / c_stat^2);
 norm_pdf = unnorm_pdf / trapz(x_pdf, unnorm_pdf);
 plot(x_pdf, norm_pdf, 'r-', 'LineWidth', 2, 'DisplayName', 'Analytical p_s(x)');
+set(gca , "FontSize",18)
 xline(sqrt(1 - c_stat^2), '--', 'Color', '#EDB120', 'LineWidth', 1.3, 'HandleVisibility', 'off');
 text(sqrt(1 - c_stat^2), 1.53, 'Mode = 0.8', 'Color', '#EDB120', 'FontWeight', 'bold', 'FontSize', 10, ...
     'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Clipping', 'off');
 
 xlabel('x'); ylabel('Probability Density');
-legend('Location', 'northeast'); grid on; box on;
-
-exportgraphics(gcf, fullfile(matlabdrive, 'q6_multiplicative_noise.jpg'), 'Resolution', 300);
+legend('Location', 'northeast'  ); grid on; box on;
 
 
 %notes on q6%
