@@ -2,14 +2,17 @@
 
 
 randn('state',100)
-X0 = [0.2, 0.5, 0.9, -0.2, -0.5, -0.9, 0, 2, 5, -2, -5];
+X0 = [0.2, 0.5, 0.9, -0.2, -0.5, -0.9, 0, 2, 3, -2, -3];
+ 
 M = length(X0);
-c = 0.4;
-T = 10; N = 2^22; dt = T/N;
+c = 1.1;
+T = 1000;
+N = 2^22; dt = T/N;
 dW = sqrt(dt)*randn(1,N);
-W = cumsum(dW);
+var = c^2/4;
+sd = sqrt(var);
 
-R = 2; Dt = R*dt; L = N/R;        % L EM steps of size Dt = R*dt
+R = 2; Dt = R*dt; L = N/R;
 Xem = zeros(M,L);                 
 Xtemp = X0;
 for j = 1:L
@@ -18,10 +21,32 @@ for j = 1:L
     Xem(:,j) = Xtemp;
 end
 
-
-close all;
-plot(0:Dt:T,[X0(:),Xem], 'LineWidth',1), hold off
-xlabel('Time (t)','FontSize',12)
-ylabel('X(t)','FontSize',16,'Rotation',0,'HorizontalAlignment','right')
-set(gca, 'FontSize', 18)
+figure
+hold on;
 grid on;
+set(gca, 'FontSize', 18)
+sampPaths = plot(0:Dt:T,[X0(:),Xem], 'LineWidth', 1); 
+
+sd1 = yline(1+2*sd, '--k','LineWidth', 1, 'DisplayName', '+1\pm2\sigma');
+yline(1-2*sd, '--k','LineWidth', 1, 'HandleVisibility', 'off');
+sdm1 = yline(-1+2*sd, '--b','LineWidth', 1, 'DisplayName', '-1\pm2\sigma');
+yline(-1-2*sd, '--b','LineWidth', 1);
+clear ylim
+ylim([-4 4])
+
+legend([sampPaths(length(X0)),sd1,sdm1],{'Sample Paths', '+1\pm2\sigma', '-1\pm2\sigma'}, 'Location','best','Fontsize',14);
+
+xlabel('Time $(t)$','Interpreter','latex','FontSize',18)
+ylabel('$X(t)$','Interpreter','latex','FontSize',18,'Rotation',0,'HorizontalAlignment','right')
+
+
+
+% xticks(floor(min(xlim)):100:ceil(max(xlim)));
+yticks(floor(min(ylim)):1:ceil(max(ylim)));
+
+
+
+
+
+
+
